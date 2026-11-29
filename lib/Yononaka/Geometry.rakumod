@@ -66,6 +66,8 @@ method normalize( Int $x, Int $y ) {
 method !neighbor( Int $x, Int $y, Int $dx, Int $dy ) {
 
   my ( $nx, $ny ) = $.normalize( $x, $y );
+  return unless $nx.defined && $ny.defined; # may be offworld
+
   my ( $nnx, $nny ) = $.normalize( $nx + $dx, $ny + $dy );
   return ( $nnx, $nny ) 
     if $nnx.defined 
@@ -91,7 +93,7 @@ method orthogonal-neighbors( Int $x, Int $y ) {
 }
 
 
-#! Each cell in this geometry can call .diagonal-neighbors to retrieve up to four neighboring cells in the diagonal directions.
+#| Each cell in this geometry can call .diagonal-neighbors to retrieve up to four neighboring cells in the diagonal directions.
 method diagonal-neighbors( Int $x, Int $y ) {
 
   my @neighbors;
