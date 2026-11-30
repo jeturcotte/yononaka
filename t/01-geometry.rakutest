@@ -74,7 +74,7 @@ subtest 'Geometry Normalization Tests' => {
 
 subtest 'Geometry Neighborhood Tests' => {
 
-  plan 8;
+  plan 11;
 
   my $geo = Yononaka::Geometry.new(
     min-x => -3,
@@ -94,6 +94,10 @@ subtest 'Geometry Neighborhood Tests' => {
     [0, -1], [-1, 0], [1, 0], [0, 1]
   ].sort, 'Orthogonal neighbors of the center point are correct';
 
+  is-deeply $geo.diagonal-neighbors( 0, -0 ).sort, [
+    [-1, -1], [1, -1], [-1, 1], [1, 1]
+  ].sort, 'Diagonal neighbors of the center point are correct';
+
   is-deeply $geo.neighbors( 3, 3 ).sort, [
     [2, 2], [3, 2], [-3, 2], [2, 3], 
     [-3, 3], [2, -3], [3, -3], [-3, -3]
@@ -103,6 +107,10 @@ subtest 'Geometry Neighborhood Tests' => {
     [2, 3], [3, 2], [-3, 3], [3, -3]
   ].sort, 'Orthogonal neighbors of the top-right corner are correct';
 
+  is-deeply $geo.diagonal-neighbors( 3, 3 ).sort, [
+    [2, 2], [-3, 2], [2, -3], [-3, -3]
+  ].sort, 'Diagonal neighbors of the top-right corner are correct';
+
   is-deeply $geo.neighbors( -3, -3 ).sort, [
     [-2, -2], [-3, -2], [3, -2], [-2, -3], 
     [3, -3], [-2, 3], [-3, 3], [3, 3]
@@ -111,6 +119,10 @@ subtest 'Geometry Neighborhood Tests' => {
   is-deeply $geo.orthogonal-neighbors( -3, -3 ).sort, [
     [-2, -3], [-3, -2], [3, -3], [-3, 3]
   ].sort, 'Orthogonal neighbors of the bottom-left corner are correct';
+
+  is-deeply $geo.diagonal-neighbors( -3, -3 ).sort, [
+    [-2, -2], [3, -2], [-2, 3], [3, 3]
+  ].sort, 'Diagonal neighbors of the bottom-left corner are correct';
 
   $geo = Yononaka::Geometry.new(
     min-x => -3,
@@ -134,7 +146,7 @@ subtest 'Geometry Neighborhood Tests' => {
 
 subtest 'Geometry Neighborhood Wrap Dupe Tests' => {
 
-  plan 10;
+  plan 14;
 
   my $geo = Yononaka::Geometry.new(
     min-x => 0,
@@ -153,6 +165,10 @@ subtest 'Geometry Neighborhood Wrap Dupe Tests' => {
     [0, 1], [1, 0]
   ].sort, 'Orthogonal neighbors of the bottom-left corner with wrapping are correct';
 
+  is-deeply $geo.diagonal-neighbors( 0, 0 ).sort, [
+    [1, 1], 
+  ].sort, 'Diagonal neighbors of the bottom-left corner with wrapping are correct';
+
   $geo = Yononaka::Geometry.new(
     min-x => 0,
     min-y => 0,
@@ -165,6 +181,8 @@ subtest 'Geometry Neighborhood Wrap Dupe Tests' => {
   is-deeply $geo.neighbors( 0, 0 ).sort, (), 'Neighbors of the only cell with wrapping are correct';
 
   is-deeply $geo.orthogonal-neighbors( 0, 0 ).sort, (), 'Orthogonal neighbors of the only cell with wrapping are correct';
+
+  is-deeply $geo.diagonal-neighbors( 0, 0 ).sort, (), 'Diagonal neighbors of the only cell with wrapping are correct';
 
   $geo = Yononaka::Geometry.new(
     min-x => -1,
@@ -191,6 +209,10 @@ subtest 'Geometry Neighborhood Wrap Dupe Tests' => {
     [0, 0], [1, 0]
   ].sort, 'Orthogonal neighbors of the left edge cell with horizontal wrapping are correct';
 
+  is-deeply $geo.diagonal-neighbors( -1, 0 ).sort, [
+    [0, 0], [1, 0]
+  ].sort, 'Diagonal neighbors of the left edge cell with horizontal wrapping are correct';
+
   $geo = Yononaka::Geometry.new(
     min-x => -1,
     min-y => -1,
@@ -203,4 +225,6 @@ subtest 'Geometry Neighborhood Wrap Dupe Tests' => {
   is-deeply $geo.neighbors( 0, 2 ).sort, (), 'A cell outside the vertical bounds has no neighbors';
 
   is-deeply $geo.orthogonal-neighbors( 0, 2 ).sort, (), 'Orthogonal neighbors of a cell outside the vertical bounds have no neighbors';
+
+  is-deeply $geo.diagonal-neighbors( 0, 2 ).sort, (), 'Diagonal neighbors of a cell outside the vertical bounds have no neighbors';
 }
