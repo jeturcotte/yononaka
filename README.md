@@ -22,6 +22,18 @@ An agent-based model ( ABM ) is a computer simulation that studies how autonomou
 - *Interactions*: The rules or protocols governing how agents talk to, trade with, avoid, or influence one another and their surroundings.
 - *Emergence*: The macro-level patterns, trends, or chaos that "emerge" from the collective micro-level actions of individual agents ( much like how single birds flying together create a coordinated flock. )
 
+## Plan
+
+- 0.0.0 :: project definition
+- 0.1.0 :: underlying geometry
+- 0.2.0 :: define a world, made of interactive cells
+- 0.3.0 :: basic tick engine
+- 0.4.0 :: data collection and export
+- 0.5.0 :: basic experiment setup/interpreter
+- 0.6.0 :: basic agents
+- ...
+- 1.0.0 :: first official release
+
 ## Prerequisites
 
 - Rakudo supporting Raku 6.d
@@ -45,4 +57,6 @@ An agent-based model ( ABM ) is a computer simulation that studies how autonomou
 ## Installation
 
 - `zef install .`
+
+
 

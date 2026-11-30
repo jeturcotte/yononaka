@@ -1,0 +1,26 @@
+use Test;
+
+plan 1;
+
+use Yononaka::Cell;
+
+
+subtest 'Cell Setup' => {
+
+  plan 5;
+
+  dies-ok { 
+    Yononaka::Cell.new( x => 'a', y => 0 )
+  }, 'Cell with invalid x coordinates dies correctly';
+
+  dies-ok { 
+    Yononaka::Cell.new( x => 0, y => 'a' )
+  }, 'Cell with invalid y coordinates dies correctly';
+
+  my $cell = Yononaka::Cell.new( x => 0, y => 0 );
+
+  ok $cell, 'Cell with valid integer coordinates instantiates correctly';
+  is $cell.x, 0, 'Cell x coordinate is correct';
+  is $cell.y, 0, 'Cell y coordinate is correct';
+
+}

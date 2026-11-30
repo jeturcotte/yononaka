@@ -4,9 +4,10 @@
   "raku": "6.d",
   "provides": { 
     "Yononaka": "lib/Yononaka.rakumod",
-    "Yononaka::Geometry": "lib/Yononaka/Geometry.rakumod"
+    "Yononaka::Geometry": "lib/Yononaka/Geometry.rakumod",
+    "Yononaka::Cell": "lib/Yononaka/Cell.rakumod"
   },
-  "version": "0.1.0",
+  "version": "0.2.0",
   "auth": "zef:jeturcotte",
   "license": "Artistic-2.0",
   "authors": [ "J.E. Turcotte" ],

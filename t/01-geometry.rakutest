@@ -7,7 +7,7 @@ use Yononaka::Geometry;
 
 subtest 'Geometry Setup Integrity Tests' => {
 
-  plan 2;
+  plan 3;
 
   dies-ok { Yononaka::Geometry.new(
     min-x => 5,
@@ -26,6 +26,15 @@ subtest 'Geometry Setup Integrity Tests' => {
     :wraps-x,
     :wraps-y
   ) }, 'Geometry with min-y greater than max-y refuses to instantiate'; 
+
+  ok Yononaka::Geometry.new(
+    min-x => -5,
+    min-y => -5,
+    max-x => 5,
+    max-y => 5,
+    :wraps-x,
+    :wraps-y
+  ), 'Valid geometry instantiates correctly';
 
 }
 
