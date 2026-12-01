@@ -1,6 +1,6 @@
 use Test;
 
-plan 1;
+plan 3;
 
 use Yononaka::Cell;
 
@@ -10,17 +10,46 @@ subtest 'Cell Setup' => {
   plan 5;
 
   dies-ok { 
-    Yononaka::Cell.new( x => 'a', y => 0 )
-  }, 'Cell with invalid x coordinates dies correctly';
+    Yononaka::Cell.new()
+  }, 'Cell must be defined with coordinates';
 
   dies-ok { 
-    Yononaka::Cell.new( x => 0, y => 'a' )
-  }, 'Cell with invalid y coordinates dies correctly';
+    Yononaka::Cell.new( x => 'a', y => 'a' )
+  }, 'Cell must be defined with integer coordinates';
 
   my $cell = Yononaka::Cell.new( x => 0, y => 0 );
 
   ok $cell, 'Cell with valid integer coordinates instantiates correctly';
   is $cell.x, 0, 'Cell x coordinate is correct';
   is $cell.y, 0, 'Cell y coordinate is correct';
+
+}
+
+
+subtest 'Cell Integrity' => {
+
+  plan 4;
+
+  my $cell = Yononaka::Cell.new( x => 0, y => 0 );
+  
+  dies-ok { $cell.x = 1; }, 'Cell x coordinate cannot be modified';
+  dies-ok { $cell.y = 1; }, 'Cell y coordinate cannot be modified';
+
+  is $cell.x, 0, 'Cell x coordinate remains correct';
+  is $cell.y, 0, 'Cell y coordinate remains correct';
+
+}
+
+
+subtest 'Subclassing' => {
+
+  plan 2;
+
+  class TestGrassyCell is Yononaka::Cell { has Int $.grass is rw = 10 }
+
+  my $cell = TestGrassyCell.new( x => 0, y => 0 );
+  ok $cell, 'Subclass of Cell instantiates correctly';
+  is $cell.grass, 10, 'Subclass attribute initializes correctly';
+
 
 }
