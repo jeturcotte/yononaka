@@ -126,4 +126,3 @@ submethod TWEAK {
   die "Maximum X must not be less than Minimum X" unless $!min-x <= $!max-x;
   die "Maximum Y must not be less than Minimum Y" unless $!min-y <= $!max-y;
 }
-

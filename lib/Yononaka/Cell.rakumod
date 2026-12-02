@@ -6,3 +6,6 @@ has Int $.x is required;
 
 #| The y-coordinate of the cell within the simulation's geometry.
 has Int $.y is required;
+
+#| The layer to which the cell belongs within the simulation's geometry ( optional )
+has $.layer;

@@ -1,0 +1,28 @@
+use Test;
+
+plan 1;
+
+use Yononaka::Geometry;
+use Yononaka::Layer;
+use Yononaka::Cell;
+
+subtest 'Layer Setup' => {
+
+  plan 3;
+
+  dies-ok { 
+    Yononaka::Layer.new()
+  }, 'A layer must be defined using a pre-existing geometry';
+
+  my $geom = Yononaka::Geometry.new(
+    min-x => -3,
+    min-y => -3,
+    max-x => 3,
+    max-y => 3
+  );
+  my $layer = Yononaka::Layer.new( geometry => $geom, type => Yononaka::Cell );
+
+  ok $layer, 'Layer with valid geometry instantiates correctly';
+  is $layer.geometry, $geom, 'Layer geometry is correctly assigned';
+
+}

@@ -5,7 +5,8 @@
   "provides": { 
     "Yononaka": "lib/Yononaka.rakumod",
     "Yononaka::Geometry": "lib/Yononaka/Geometry.rakumod",
-    "Yononaka::Cell": "lib/Yononaka/Cell.rakumod"
+    "Yononaka::Cell": "lib/Yononaka/Cell.rakumod",
+    "Yononaka::Layer": "lib/Yononaka/Layer.rakumod"
   },
   "version": "0.2.0",
   "auth": "zef:jeturcotte",

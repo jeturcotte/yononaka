@@ -1,9 +1,10 @@
 use Test;
 
-plan 3;
+plan 4;
 
 use Yononaka::Cell;
-
+use Yononaka::Layer;      # re: testing that a cell can be associated with a layer
+use Yononaka::Geometry;   # re: layers require geometries
 
 subtest 'Cell Setup' => {
 
@@ -43,13 +44,41 @@ subtest 'Cell Integrity' => {
 
 subtest 'Subclassing' => {
 
-  plan 2;
+  plan 6;
 
   class TestGrassyCell is Yononaka::Cell { has Int $.grass is rw = 10 }
 
   my $cell = TestGrassyCell.new( x => 0, y => 0 );
+
+  isa-ok $cell, TestGrassyCell, 'Subclass is a TestGrassyCell';
+
+  is $cell.x, 0, 'Subclass x coordinate is correct';
+  is $cell.y, 0, 'Subclass y coordinate is correct';
+
   ok $cell, 'Subclass of Cell instantiates correctly';
   is $cell.grass, 10, 'Subclass attribute initializes correctly';
 
+  $cell.grass = 20;
+  is $cell.grass, 20, 'Subclass attribute can be modified';
+
+}
+
+
+subtest 'Cell Layer Association' => {
+
+  plan 2;
+
+  my $geom = Yononaka::Geometry.new(
+    min-x => -3,
+    min-y => -3,
+    max-x => 3,
+    max-y => 3
+  );
+  my $layer = Yononaka::Layer.new( geometry => $geom, type => Yononaka::Cell );
+
+  my $cell = Yononaka::Cell.new( x => 0, y => 0, layer => $layer );
+
+  ok $cell.layer, 'Cell has an associated layer';
+  is $cell.layer, $layer, 'Cell layer is correctly assigned';
 
 }
