@@ -8,7 +8,7 @@ use Yononaka::Cell;
 
 subtest 'Layer Setup' => {
 
-  plan 3;
+  plan 5;
 
   dies-ok { 
     Yononaka::Layer.new()
@@ -23,6 +23,10 @@ subtest 'Layer Setup' => {
   my $layer = Yononaka::Layer.new( geometry => $geom, type => Yononaka::Cell );
 
   ok $layer, 'Layer with valid geometry instantiates correctly';
-  is $layer.geometry, $geom, 'Layer geometry is correctly assigned';
+  ok $layer.geometry === $geom, 'Layer geometry is correctly assigned';
+
+  is $layer.cells.elems, ($geom.max-x - $geom.min-x + 1) * ($geom.max-y - $geom.min-y + 1), 'Layer has correct number of cells';
+
+  ok so $layer.cells.all.layer === $layer, 'All cells reference the correct layer';
 
 }
