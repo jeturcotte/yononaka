@@ -1,6 +1,6 @@
 use Test;
 
-plan 1;
+plan 2;
 
 use Yononaka::Geometry;
 use Yononaka::Layer;
@@ -25,8 +25,33 @@ subtest 'Layer Setup' => {
   ok $layer, 'Layer with valid geometry instantiates correctly';
   ok $layer.geometry === $geom, 'Layer geometry is correctly assigned';
 
-  is $layer.cells.elems, ($geom.max-x - $geom.min-x + 1) * ($geom.max-y - $geom.min-y + 1), 'Layer has correct number of cells';
+  # don't forget that span-x and span-y exist, too
+  is $layer.cells.elems, $geom.span-x * $geom.span-y, 'Layer has correct number of cells';
 
-  ok so $layer.cells.all.layer === $layer, 'All cells reference the correct layer';
+  ok $layer.cells.all.layer ~~ $layer, 'All cells reference the correct layer';
+
+}
+
+
+subtest 'Layer Cell Subclassing' => {
+
+  plan 3;
+
+  my $geom = Yononaka::Geometry.new(
+    min-x => -3,
+    min-y => -3,
+    max-x => 3,
+    max-y => 3
+  );
+
+  my class Grass is Yononaka::Cell {
+    has Int $.height is rw = 10
+  }
+
+  my $field = Yononaka::Layer.new( geometry => $geom, type => Grass );
+
+  ok $field.cells.all ~~ Grass, 'All cells are of the correct subclass';
+  ok $field.cells.all.height === 10, 'All cells have the correct default height';
+  is $field.cells.elems, $geom.span-x * $geom.span-y, 'Field has correct number of cells';
 
 }
