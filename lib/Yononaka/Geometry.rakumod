@@ -104,6 +104,7 @@ method diagonal-neighbors( Int $x, Int $y ) {
   }
   # Remove duplicate neighbors that may have resulted from wrapping
   @neighbors.unique( :with( &[eqv] ) )
+  
 }
 
 
@@ -121,8 +122,35 @@ method neighbors( Int $x, Int $y ) {
 }
 
 
+#| Return the entire, deterministically ordered set of coordinates within the geometry
+method raw-coordinates {
+
+  # left-to-right contents of each row in order going down
+  # akin to a spreadsheet or viewscreen
+  # naturally results in a list of ( y, x )'s on its own
+  # X[R,] will, for inspection purposes, settle them as the same list of ( x, y )'s instead
+  return ( $!max-y ... $!min-y ) X[R,] ( $!min-x ... $!max-x )
+
+}
+
+
+#| Rapidly calculate the index for any one cell
+method index-of( Int $x, Int $y ) {
+
+  my ( $nx, $ny ) = $.normalize( $x, $y );
+  return unless $nx.defined && $ny.defined; # may be offworld
+
+  # internally, inc. rows go down ( display screen / data table )
+  # visually, they'd go up ( folk are used to north being up )
+  return ( $!max-y - $ny ) * $.span-x + ( $nx - $!min-x );
+
+}
+
+
 #| Don't return a partially valid world
 submethod TWEAK {
+
   die "Maximum X must not be less than Minimum X" unless $!min-x <= $!max-x;
   die "Maximum Y must not be less than Minimum Y" unless $!min-y <= $!max-y;
+
 }

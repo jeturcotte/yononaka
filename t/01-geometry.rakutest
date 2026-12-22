@@ -1,6 +1,6 @@
 use Test;
 
-plan 4;
+plan 5;
 
 use Yononaka::Geometry;
 
@@ -236,4 +236,31 @@ subtest 'Geometry Neighborhood Wrap Dupe Tests' => {
   is-deeply $geo.orthogonal-neighbors( 0, 2 ).sort, (), 'Orthogonal neighbors of a cell outside the vertical bounds have no neighbors';
 
   is-deeply $geo.diagonal-neighbors( 0, 2 ).sort, (), 'Diagonal neighbors of a cell outside the vertical bounds have no neighbors';
+}
+
+
+subtest 'Coordinate Testing' => {
+
+  plan 1;
+
+  my $geo = Yononaka::Geometry.new(
+    min-x => -3,
+    max-x => 2,
+    min-y => -1,
+    max-y => 3,
+    :wraps-x,
+    :wraps-y
+  );
+
+  # note that raw-coordinates returns a list 
+  # of ( y, x )'s  in row-major order, top-down,
+  # left-to-right, while the coordinates themselves 
+  # are returned as ( y, x ) pairs via X[R,]
+  # also: rectangular so that unrelated 
+  # corners don't look like each other
+  my @pairs = $geo.raw-coordinates;
+  ok @pairs.kv.map( -> $i, $pair { 
+    $geo.index-of( |$pair ) == $i
+  } ).all, 'Every coordinate pair maps to its own position';
+
 }
