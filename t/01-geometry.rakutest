@@ -255,7 +255,7 @@ subtest 'Coordinate Testing' => {
   # note that raw-coordinates returns a list 
   # of ( y, x )'s  in row-major order, top-down,
   # left-to-right, while the coordinates themselves 
-  # are returned as ( y, x ) pairs via X[R,]
+  # are returned as ( x, y ) pairs via X[R,]
   # also: rectangular so that unrelated 
   # corners don't look like each other
   my @pairs = $geo.raw-coordinates;

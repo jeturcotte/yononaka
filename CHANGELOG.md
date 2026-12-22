@@ -20,7 +20,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
     - Basic META6
     - A few basic tests
 
-
 ### Changed
 
 - 0.2.0 :: Rearranged the order this project is taking aiming for a 'satisficing' usable version with the world, cells, ticks, project definition abstraction and data of
