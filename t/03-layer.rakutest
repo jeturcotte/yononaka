@@ -1,6 +1,6 @@
 use Test;
 
-plan 2;
+plan 3;
 
 use Yononaka::Geometry;
 use Yononaka::Layer;
@@ -20,7 +20,7 @@ subtest 'Layer Setup' => {
     max-x => 3,
     max-y => 3
   );
-  my $layer = Yononaka::Layer.new( geometry => $geom, type => Yononaka::Cell );
+  my $layer = Yononaka::Layer.new( geometry => $geom );
 
   ok $layer, 'Layer with valid geometry instantiates correctly';
   ok $layer.geometry === $geom, 'Layer geometry is correctly assigned';
@@ -53,5 +53,34 @@ subtest 'Layer Cell Subclassing' => {
   ok $field.cells.all ~~ Grass, 'All cells are of the correct subclass';
   ok $field.cells.all.height === 10, 'All cells have the correct default height';
   is $field.cells.elems, $geom.span-x * $geom.span-y, 'Field has correct number of cells';
+
+}
+
+
+subtest 'Layer Cell Access' => {
+
+  plan 4;
+
+  my $geom = Yononaka::Geometry.new(
+    min-x => -3,
+    min-y => -1,
+    max-x => 2,
+    max-y => 3,
+    wraps-x => True,
+    wraps-y => False
+  );
+  my $layer = Yononaka::Layer.new( geometry => $geom );
+
+  ok $layer.cells.kv.map( -> $i, $cell { 
+    $layer.geometry.index-of( $cell.x, $cell.y ) == $i
+  } ).all, 'Every cell is stored in the correct lookup order';
+
+  ok $layer.cells.map( -> $cell {
+    $layer.cell( $cell.x, $cell.y ) === $cell
+  } ).all, 'Every cell exists and can be found by its own coordinates';
+
+  ok $layer.cell( 3, 0 ) === $layer.cell( -3, 0 ), 'Lookup wraps horizontally';
+
+  nok $layer.cell( 0, 99 ).defined, 'Lookup beyond an unwrapped edge finds nothing';
 
 }
