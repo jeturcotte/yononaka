@@ -28,6 +28,39 @@ method cell ( Int $x, Int $y ) {
 }
 
 
+#| Return neighbors that are diagonally adjacent to the given cell
+method diagonal-neighbors ( $cell ) {
+
+  my $neighbors = $!geometry.diagonal-neighbors( $cell.x, $cell.y );
+  return $neighbors.map( -> ( $x, $y ) {
+    self.cell( $x, $y )
+  } ).List;
+
+}
+
+
+#| Return neighbors that are orthogonally adjacent to the given cell
+method orthogonal-neighbors ( $cell ) {
+
+  my $neighbors = $!geometry.orthogonal-neighbors( $cell.x, $cell.y );
+  return $neighbors.map( -> ( $x, $y ) {
+    self.cell( $x, $y )
+  } ).List;
+
+}
+
+
+#| Return the neighboring cells of a given cell within this layer
+method neighbors ( $cell ) {
+
+  my $neighbors = $!geometry.neighbors( $cell.x, $cell.y );
+  return $neighbors.map( -> ( $x, $y ) {
+    self.cell( $x, $y )
+  } ).List;
+
+}
+
+
 #| Set up the cells for the layer based on the geometry
 submethod TWEAK {
 

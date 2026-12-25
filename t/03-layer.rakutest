@@ -1,6 +1,6 @@
 use Test;
 
-plan 3;
+plan 4;
 
 use Yononaka::Geometry;
 use Yononaka::Layer;
@@ -82,5 +82,34 @@ subtest 'Layer Cell Access' => {
   ok $layer.cell( 3, 0 ) === $layer.cell( -3, 0 ), 'Lookup wraps horizontally';
 
   nok $layer.cell( 0, 99 ).defined, 'Lookup beyond an unwrapped edge finds nothing';
+
+}
+
+
+subtest 'Layer Neighbors' => {
+
+  plan 4;
+
+  my $geom = Yononaka::Geometry.new(
+    min-x => -3,
+    min-y => -1,
+    max-x => 2,
+    max-y => 3,
+    wraps-x => True,
+    wraps-y => False
+  );
+  my $layer = Yononaka::Layer.new( geometry => $geom );
+
+  my $cell = $layer.cell( 0, 0 );
+  my @neighbors = $layer.neighbors( $cell );
+
+  is @neighbors.elems, 8, 'Cell has correct number of neighbors';
+  ok @neighbors.all ~~ Yononaka::Cell, 'All neighbors are cells';
+
+  my $corner = $layer.cell( -3, -1 );
+  my @corner-neighbors = $layer.neighbors( $corner );
+
+  is @corner-neighbors.elems, 5, 'Corner cell has correct number of neighbors';
+  ok @corner-neighbors.all ~~ Yononaka::Cell, 'All corner neighbors are cells';
 
 }

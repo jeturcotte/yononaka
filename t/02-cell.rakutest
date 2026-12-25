@@ -1,6 +1,6 @@
 use Test;
 
-plan 4;
+plan 5;
 
 use Yononaka::Cell;
 use Yononaka::Layer;      # re: testing that a cell can be associated with a layer
@@ -29,7 +29,7 @@ subtest 'Cell Setup' => {
 
 subtest 'Cell Integrity' => {
 
-  plan 4;
+  plan 5;
 
   my $cell = Yononaka::Cell.new( x => 0, y => 0 );
   
@@ -38,6 +38,8 @@ subtest 'Cell Integrity' => {
 
   is $cell.x, 0, 'Cell x coordinate remains correct';
   is $cell.y, 0, 'Cell y coordinate remains correct';
+
+  is Yononaka::Cell.new( x => 0, y => 0 ).neighbors.elems, 0, 'New layerless cell has no neighbors';
 
 }
 
@@ -74,11 +76,53 @@ subtest 'Cell Layer Association' => {
     max-x => 3,
     max-y => 3
   );
-  my $layer = Yononaka::Layer.new( geometry => $geom, type => Yononaka::Cell );
+  my $layer = Yononaka::Layer.new( geometry => $geom );
 
   my $cell = Yononaka::Cell.new( x => 0, y => 0, layer => $layer );
 
   ok $cell.layer, 'Cell has an associated layer';
   is $cell.layer, $layer, 'Cell layer is correctly assigned';
+
+}
+
+
+subtest 'Cell Neighbors' => {
+
+  plan 9;
+
+  my $geom = Yononaka::Geometry.new(
+    min-x => -3,
+    min-y => -1,
+    max-x => 2,
+    max-y => 3,
+    wraps-x => True,
+    wraps-y => False
+  );
+
+  my $layer = Yononaka::Layer.new( geometry => $geom );
+
+  my $cell = $layer.cell( 0, 0 );
+  my @neighbors = $cell.neighbors;
+  my @diagonal_neighbors = $cell.diagonal-neighbors;
+  my @orthogonal_neighbors = $cell.orthogonal-neighbors;
+
+  is @neighbors.elems, 8, 'Cell has correct number of neighbors';
+  is @diagonal_neighbors.elems, 4, 'Cell has correct number of diagonal neighbors';
+  is @orthogonal_neighbors.elems, 4, 'Cell has correct number of orthogonal neighbors';
+  ok @neighbors.all ~~ Yononaka::Cell, 'All neighbors are cells';
+
+  my $corner = $layer.cell( -3, -1 );
+  my @corner_neighbors = $corner.neighbors;
+  my @corner_diagonal_neighbors = $corner.diagonal-neighbors;
+  my @corner_orthogonal_neighbors = $corner.orthogonal-neighbors;
+
+  is @corner_neighbors.elems, 5, 'Corner cell has correct number of neighbors';
+  is @corner_diagonal_neighbors.elems, 2, 'Corner cell has correct number of diagonal neighbors';
+  is @corner_orthogonal_neighbors.elems, 3, 'Corner cell has correct number of orthogonal neighbors';
+  ok @corner_neighbors.all ~~ Yononaka::Cell, 'All corner neighbors are cells';
+
+  my $neighbors = $corner.neighbors;
+  my $first = $neighbors.map( *.x ).sum;
+  is $neighbors.map( *.x ).sum, $first, 'The neighborhood list is reusable';
 
 }
