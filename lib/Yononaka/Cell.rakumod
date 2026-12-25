@@ -10,6 +10,7 @@ has Int $.y is required;
 #| The layer to which the cell belongs within the simulation's geometry ( optional )
 has $.layer;
 
+
 #| Each cell will have a number of neighboring cells within its layer .. though this can vary in number according to whether the layer's geometry wraps around its edges
 method neighbors {
 
@@ -18,6 +19,7 @@ method neighbors {
 
 }
 
+
 #| Return the diagonally adjacent neighbors of the cell
 method diagonal-neighbors {
 
@@ -25,6 +27,7 @@ method diagonal-neighbors {
   return self.layer.diagonal-neighbors( self );
 
 }
+
 
 #| Return the orthogonally adjacent neighbors of the cell
 method orthogonal-neighbors {

@@ -28,13 +28,18 @@ method cell ( Int $x, Int $y ) {
 }
 
 
+#| Return the cells at the given coordinate pairs within this layer
+method !cells-at( $pairs ) {
+  $pairs.map( -> ( $x, $y ) { self.cell( $x, $y ) } ).List
+}
+
+
 #| Return neighbors that are diagonally adjacent to the given cell
 method diagonal-neighbors ( $cell ) {
 
-  my $neighbors = $!geometry.diagonal-neighbors( $cell.x, $cell.y );
-  return $neighbors.map( -> ( $x, $y ) {
-    self.cell( $x, $y )
-  } ).List;
+  return self!cells-at(
+    $!geometry.diagonal-neighbors( $cell.x, $cell.y )
+  );
 
 }
 
@@ -42,10 +47,9 @@ method diagonal-neighbors ( $cell ) {
 #| Return neighbors that are orthogonally adjacent to the given cell
 method orthogonal-neighbors ( $cell ) {
 
-  my $neighbors = $!geometry.orthogonal-neighbors( $cell.x, $cell.y );
-  return $neighbors.map( -> ( $x, $y ) {
-    self.cell( $x, $y )
-  } ).List;
+  return self!cells-at( 
+    $!geometry.orthogonal-neighbors( $cell.x, $cell.y )
+  );
 
 }
 
@@ -53,10 +57,9 @@ method orthogonal-neighbors ( $cell ) {
 #| Return the neighboring cells of a given cell within this layer
 method neighbors ( $cell ) {
 
-  my $neighbors = $!geometry.neighbors( $cell.x, $cell.y );
-  return $neighbors.map( -> ( $x, $y ) {
-    self.cell( $x, $y )
-  } ).List;
+  return self!cells-at(
+    $!geometry.neighbors( $cell.x, $cell.y )
+  );
 
 }
 
